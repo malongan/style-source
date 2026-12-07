@@ -195,6 +195,26 @@ def check_variables_semantics(data: dict, require_desc: bool = False):
             elif len(desc) < 4:
                 warnings.append(f'变量「{kv}」的 desc 太短（{desc}），建议写成「是什么 + 如：例子」')
 
+    # R8：value 是「这条作品在该槽位上实际使用的内容」，会随 styles.json 公开，
+    # 并被提示词节点当作默认值。写错不会报错，只会让用户拿到的默认内容莫名其妙。
+    # 一期只做 warning（存量不回填，避免追溯把老文件打红）。
+    for v in declared:
+        kv = str(v.get('kv_var') or '').strip()
+        sv = str(v.get('style_var') or '').strip()
+        value = str(v.get('value') or '').strip()
+        if not value:
+            continue
+        if '{' in value or '}' in value:
+            warnings.append(f'变量「{kv}」的 value 含花括号，插件无法把它同步进正文：{value[:30]}')
+        if value == kv:
+            # 注意：kv_var 与占位符同名（品牌名 / {品牌名}）是常态，所以先判这一条。
+            # 手动建变量时「名称 = 内容」是合法用法，只提示人工确认，不判错。
+            warnings.append(f'变量「{kv}」的 value 与标签相同，请确认是实际内容而非把标签抄了一遍：{value[:30]}')
+        elif value == sv.strip('{}'):
+            warnings.append(f'变量「{kv}」的 value 就是占位符名本身，没有记录实际内容：{value[:30]}')
+        if NAME_BAD_WORD.search(value):
+            warnings.append(f'变量「{kv}」的 value 写成了填写说明，应记录实际内容：{value[:30]}')
+
     return errors, warnings
 
 

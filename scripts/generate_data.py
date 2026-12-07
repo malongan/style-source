@@ -265,6 +265,9 @@ def parse_style_file(filepath: str) -> dict:
     # desc 是「这条变量该怎么填」的说明，插件用它做输入框的 placeholder。
     # 单独存一个映射（按 kv_var 索引），空映射不输出——否则 310 个风格各多一个 {}。
     variable_descs = {}
+    # value 是「这条作品在该槽位上实际使用的内容」（字面量或整段描述）。
+    # 提示词节点拿它当默认值：用户不填就用它，填了覆盖。同样按 kv_var 索引、空则不输出。
+    variable_values = {}
     if not isinstance(variables_raw, list):
         print(f'   ⚠️  {filename}: variables 不是列表（{type(variables_raw).__name__}），已忽略')
         variables_raw = []
@@ -280,6 +283,9 @@ def parse_style_file(filepath: str) -> dict:
                 variables[kv_var] = style_var
                 if desc:
                     variable_descs[kv_var] = desc
+                value = str(v.get('value', '') or '').strip()
+                if value:
+                    variable_values[kv_var] = value
         elif isinstance(v, str) and v.strip():
             if v.strip() in VARIABLE_HEADER_ROWS_FLAT:
                 # 表头残留在旧形态里（['变量', '说明']）
@@ -308,6 +314,7 @@ def parse_style_file(filepath: str) -> dict:
         'variables': variables,
         # 只在非空时输出，保持 JSON 体积不被 310 份空对象撑大
         **({'variable_descs': variable_descs} if variable_descs else {}),
+        **({'variable_values': variable_values} if variable_values else {}),
         'source_url': data.get('source_url', ''),
         'source_author': source_author,
         'preview_urls': preview_urls,
