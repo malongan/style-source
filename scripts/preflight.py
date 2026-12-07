@@ -46,6 +46,9 @@ def steps(args):
          [PY, 'scripts/test_teaser_detector.py']),
         ('YAML 卫生（lint_hygiene）',
          [PY, 'scripts/lint_hygiene.py', '--strict']),
+        # 保真的机器闸门：prompt 必须能由 prompt_source 精确重建（见 SPEC §11.5）
+        ('prompt 保真（check_prompt_fidelity）',
+         [PY, 'scripts/check_prompt_fidelity.py', '--strict']),
         ('查重（check_duplicate --pr-mode）',
          [PY, 'scripts/check_duplicate.py', '--pr-mode'], {'GIT_BASE_SHA': dupe_base}),
     ]
@@ -53,11 +56,19 @@ def steps(args):
         s.append(('配图 URL 可达性（validate_all --check-images，联网）',
                   [PY, 'scripts/validate_all.py', '--check-images', '--no-strict']))
     if args.with_security:
-        scan = '/Users/qiqi/open/agents/scripts/github-manager/pre-push-security-scan.py'
-        if os.path.isfile(scan):
+        # 不要把 /Users/<user> 硬编码进来（公开仓，且换机器必失效）：按顺序找
+        #   1. 环境变量 STYLE_SOURCE_SECURITY_SCAN
+        #   2. 同工作区的 ../agents/scripts/github-manager/pre-push-security-scan.py
+        # 都没有就跳过并说明（本仓的 pre-push 钩子仍会在推送时扫）
+        rel = os.path.join('agents', 'scripts', 'github-manager', 'pre-push-security-scan.py')
+        cands = [os.environ.get('STYLE_SOURCE_SECURITY_SCAN', ''),
+                 os.path.join(REPO, '..', '..', rel),   # <open>/github/style-source → <open>/agents
+                 os.path.join(REPO, '..', rel)]         # 万一 agents 与仓同级
+        scan = next((c for c in cands if c and os.path.isfile(c)), None)
+        if scan:
             s.append(('发布前安全扫描', [PY, scan, '.']))
         else:
-            s.append(('发布前安全扫描（脚本缺失，跳过）', None))
+            s.append(('发布前安全扫描（脚本缺失，跳过；可用 STYLE_SOURCE_SECURITY_SCAN 指定）', None))
     return s
 
 

@@ -105,6 +105,7 @@ ratio: "3:4"
 summary: "{一句话理解}"
 
 prompt: |                        # 必填，≥80 字符；画廊复制的成品由 prompt + value 填出
+prompt_source: |                 # 新采集必填：源提示词逐字原文（不含 {槽位}），保真检查用
   {完整生图 Prompt，含 {变量} 占位符}
   不要水印，不要真实Logo，不要电商广告感。
 
@@ -300,6 +301,7 @@ R7 每条变量都要有 `desc`。CI 跑 `validate_all.py --strict --require-des
 | `generate_index.py` | 重算 `styles/_index.md` + 各分类索引 | `python3 scripts/generate_index.py` |
 | `check_style_previews.py` | 配图完整性（缩略图/孤儿/**串号**）；CI 用 `--strict` | `python3 scripts/check_style_previews.py --strict` |
 | `audit_variables.py` | 变量体检（声明落空 / 值写成描述 / 标签反引号）；读 `data/styles.json`，**必须先 generate_data** | `python3 scripts/audit_variables.py --strict` |
+| `check_prompt_fidelity.py` | **prompt 保真**：`prompt` 的 `{槽位}` 按 `value` 回填后须精确匹配 `prompt_source` | `python3 scripts/check_prompt_fidelity.py --strict` |
 | `fill_variable_descs.py` | 补 `desc`；三层词表 `BY_STYLE > BY_CATEGORY > COMMON`，幂等 | `python3 scripts/fill_variable_descs.py [--apply] [--refresh]` |
 | `migrate_variables_spec.py` | 按规范批量整改 variables，默认 dry-run | `python3 scripts/migrate_variables_spec.py --apply`；`--labels-only` 只换英文标签；`--check` 只校验 `data/label_dictionary.yaml` 覆盖率 |
 | `fix_dirty_slots.py` | 把「说明书当占位符名」的槽位改成短名，原内容降级成 `desc`，默认 dry-run | `python3 scripts/fix_dirty_slots.py --apply` |

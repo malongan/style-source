@@ -25,7 +25,7 @@ import variables_render  # noqa: E402
 
 KNOWN_TOP_KEYS = {
     'name', 'id', 'code', 'category', 'tags', 'triggers', 'features',
-    'scene', 'ratio', 'summary', 'prompt', 'variables', 'source_url',
+    'scene', 'ratio', 'summary', 'prompt', 'prompt_source', 'variables', 'source_url',
     'source_author', 'preview', 'name_cn', 'created_at', 'verified_at',
     'source', 'derived_from', 'variables_guide',
 }
@@ -68,8 +68,10 @@ def render_field(key: str, value, list_style: str = None, orig_lines: list = Non
 
     orig_lines：variables 块的原始行，用于原行复用（未变更的字段字节不变）。
     """
-    if key == 'prompt':
-        lines = ['prompt: |']
+    # prompt / prompt_source 都是块标量：多行长文，写成 `|` 最稳
+    # （prompt_source = 源提示词原文逐字，用于保真核对，见 scripts/check_prompt_fidelity.py）
+    if key in ('prompt', 'prompt_source'):
+        lines = [key + ': |']
         text = str(value or '').strip('\n')
         for ln in text.split('\n'):
             lines.append('  ' + ln if ln.strip() else '')
