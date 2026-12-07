@@ -9,7 +9,7 @@
 | 分类 | 风格数 | 说明 |
 |------|--------|------|
 | 🎨 品牌视觉 | 32 | 品牌KV、公益态度 |
-| 🎪 创意特殊 | 101 | 融合、复古、手绘 |
+| 🎪 创意特殊 | 102 | 融合、复古、手绘 |
 | 🛒 电商 | 32 | 产品主图、海报、美食 |
 | 📰 编辑排版 | 41 | 杂志封面、海报排版、编辑设计、字体实验 |
 | 👔 时尚美容 | 10 | 时尚大片、美妆 |
@@ -21,7 +21,7 @@
 | 🖋️ 字体排版 | 29 | 文字为主的标题设计 |
 | 📖 VigoCookbook | 51 | 来自 Vigo Cookbook |
 
-**总计：388 个风格文件**
+**总计：389 个风格文件**
 
 ---
 
@@ -149,6 +149,7 @@
 | real_object_line_character_poster | #实物摄影 #钢笔线描 #视觉双关 | 品牌创意海报、产品概念海报、食品饮品社媒视觉、实物创意传播 | 3:4 |
 | retro_anime_cinema_illustration | #anime-illustration #retro-japanese #cinematic-lighting | 品牌KV、概念插画、社交媒体内容、小说/游戏场景概念图、品牌叙事内容 | 4:5 |
 | retro_future_scifi_poster | #复古未来 #科幻 #赛博朋克 |  | 9:16 |
+| riso_misprint_minimal_cutout | #Riso孔版 #套色错位 #极简平面插画 | 极简艺术海报、品牌留白视觉页、社媒封面、展览与市集主视觉、插画周边 | 3:4 |
 | scifi_artdeco_poster | #art_deco #sci_fi #poster | 科幻电影海报、电影主题海报、品牌联名KV、2x2 电影阵列 | 16:9 |
 | scribble_poster_style | #VigoCookbook #retro #skate |  | 16:9 / 4:5 / 3:4 / 9:16 |
 | soft_clay_camping_kv | #软胶黏土 #3D卡通 #马卡龙 |  | 16:9 / 9:16 |
