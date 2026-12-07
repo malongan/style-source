@@ -31,6 +31,8 @@ import sys
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import variables_render  # noqa: E402  variables 块只允许有一个渲染实现
 STYLE_GLOB = os.path.join(ROOT, 'styles', '*', '*.yaml')
 
 # 与 docs/PROMPT_VARIABLES_SPEC.md 的 R5 一致；整改不得把风格推过这个线
@@ -245,17 +247,31 @@ def yaml_scalar(s):
     return s
 
 
-def render_vars_block(entries):
-    """entries: [(kv_var, style_var, desc)]"""
-    lines = ['variables:']
+def render_vars_block(entries, orig_items=None):
+    """entries: [(kv_var, style_var, desc)]
+
+    统一走 tools/variables_render.py。orig_items（原块解析结果）用于把
+    未变更字段的原行与额外字段（如 value）原样带过去，避免整改时丢数据。
+    """
     if not entries:
-        lines[0] = 'variables: []'
-        return '\n'.join(lines) + '\n'
+        return 'variables: []\n'
+    by_kv = {}
+    for it in (orig_items or []):
+        kv = it.get('kv_var')
+        if kv is not None and kv not in by_kv:
+            by_kv[kv] = it
+    items = []
     for kv, sv, desc in entries:
-        lines.append('- kv_var: %s' % yaml_scalar(kv))
-        lines.append("  style_var: '%s'" % sv)
-        if desc:
-            lines.append('  desc: %s' % yaml_scalar(desc))
+        it = {'kv_var': kv, 'style_var': sv}
+        if desc:                      # 空 desc 不写行（保持改造前行为）
+            it['desc'] = desc
+        src = by_kv.get(kv)
+        if src:
+            for k, v in src.items():
+                if not k.startswith('_') and k not in it:
+                    it[k] = v
+        items.append(it)
+    lines = ['variables:'] + variables_render.render(items, {'dash_indent': 0, 'quote': "'"})
     return '\n'.join(lines) + '\n'
 
 
@@ -441,7 +457,12 @@ def main():
                 s, e, lines = ploc
                 out = ''.join(lines[:s]) + render_prompt_block(new_prompt) + ''.join(lines[e:])
             vloc = find_block(out, 'variables')
-            block = render_vars_block(merged)
+            orig_items = None
+            if vloc:
+                vs0, ve0, vlines0 = vloc
+                orig_items = variables_render.parse_block(
+                    [ln.rstrip('\n') for ln in vlines0[vs0 + 1:ve0]])
+            block = render_vars_block(merged, orig_items)
             if vloc:
                 vs, ve, vlines = vloc
                 out = ''.join(vlines[:vs]) + block + ''.join(vlines[ve:])

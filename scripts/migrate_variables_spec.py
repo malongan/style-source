@@ -35,6 +35,8 @@ except ModuleNotFoundError:
     sys.exit('❌ 缺少依赖 pyyaml：uv run --with pyyaml python3 scripts/migrate_variables_spec.py ...')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import variables_render  # noqa: E402  variables 块只允许有一个渲染实现
 STYLE_GLOB = os.path.join(ROOT, 'styles', '*', '*.yaml')
 
 PH_RE = re.compile(r'\{([^{}\n]{1,40})\}')
@@ -314,16 +316,23 @@ def normalize_variables(raw, slots, ratio_value):
 
 
 def render_variables(entries, indent):
-    """按原缩进风格渲染 variables 段（不含 `variables:` 行本身）。"""
+    """渲染 variables 段（含 `variables:` 行）。
+
+    统一走 tools/variables_render.py —— 与编辑器、fix_dirty_slots 共用同一实现，
+    避免加字段时漏改。缩进与引号风格由 indent 决定（本脚本只做缩进跟随）。
+    """
     if not entries:
         return 'variables: []\n'
-    pad = ' ' * indent
-    lines = ['variables:']
+    items = []
     for e in entries:
-        lines.append(f'{pad}- kv_var: {yaml_scalar(e["kv"])}')
-        lines.append(f'{pad}  style_var: {yaml_scalar(e["sv"], force_quote=True)}')
+        it = {'kv_var': e['kv'], 'style_var': e['sv']}
         if e.get('desc'):
-            lines.append(f'{pad}  desc: {yaml_scalar(e["desc"])}')
+            it['desc'] = e['desc']
+        if e.get('value'):
+            it['value'] = e['value']
+        items.append(it)
+    style = {'dash_indent': indent, 'quote': "'", 'scalar_quote': "'"}
+    lines = ['variables:'] + variables_render.render(items, style)
     return '\n'.join(lines) + '\n'
 
 
@@ -394,8 +403,9 @@ def raw_to_entries(raw):
             kv = clean_label(v.get('kv_var') or '')
             sv = str(v.get('style_var') or '').strip()
             desc = str(v.get('desc') or '').strip()
+            value = str(v.get('value') or '').strip()
             if kv and sv:
-                entries.append({'kv': kv, 'sv': sv, 'desc': desc})
+                entries.append({'kv': kv, 'sv': sv, 'desc': desc, 'value': value})
         elif isinstance(v, str) and v.strip():
             name, desc, ok = parse_legacy_entry(v.strip())
             if ok and name:

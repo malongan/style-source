@@ -13,9 +13,15 @@ yaml.safe_dump 会丢注释、重排字段、改写引号，一次编辑就产�
 from __future__ import annotations
 
 import json
+import os
 import re
+import sys
 
 import yaml
+
+# 共享渲染器在 tools/（本文件在 tools/editor/）。variables 块只允许有一个实现。
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import variables_render  # noqa: E402
 
 KNOWN_TOP_KEYS = {
     'name', 'id', 'code', 'category', 'tags', 'triggers', 'features',
@@ -54,11 +60,13 @@ def _plain_safe(v) -> bool:
     return True
 
 
-def render_field(key: str, value, list_style: str = None) -> list:
+def render_field(key: str, value, list_style: str = None, orig_lines: list = None) -> list:
     """把单个字段渲染成文本行（不含区块后的空行）。
 
     list_style='plain' 时 tags/triggers 用无引号列表项，跟随原文件写法；
     否则用 _q() 双引号。保留引号风格能避免「只加一个标签却重写整个区块」。
+
+    orig_lines：variables 块的原始行，用于原行复用（未变更的字段字节不变）。
     """
     if key == 'prompt':
         lines = ['prompt: |']
@@ -96,17 +104,14 @@ def render_field(key: str, value, list_style: str = None) -> list:
 
     if key == 'variables':
         items = value or []
-        if not items:
+        if not isinstance(items, list) or not items:
             return ['variables: []']
-        out = ['variables:']
-        for var in items:
-            if isinstance(var, dict):
-                out.append('  - kv_var: ' + _q(var.get('kv_var', '')))
-                out.append('    style_var: ' + _q(var.get('style_var', '')))
-                out.append('    desc: ' + _q(var.get('desc', '')))
-            else:
-                out.append('  - ' + _q(var))
-        return out
+        if not all(isinstance(v, dict) for v in items):
+            # 旧形态 list[str]：保持既有兜底渲染，不做风格推断
+            return ['variables:'] + ['  - ' + _q(v) for v in items]
+        orig_items = variables_render.parse_block(orig_lines) if orig_lines else None
+        style = variables_render.detect_style(orig_items) if orig_items else None
+        return ['variables:'] + variables_render.render(items, style, orig_items)
 
     # 兜底：未知结构交给 safe_dump，缩进到 2 空格
     dumped = yaml.safe_dump(value, allow_unicode=True, sort_keys=False,
@@ -127,7 +132,12 @@ def _marks(lines: list) -> list:
 
 
 def _last_value_line(lines: list, start: int, end: int) -> int:
-    """找到区块内最后一行「值」。顶层注释、空行、区块后的杂散文本都不算值。"""
+    """找到区块内最后一行「值」。顶层注释、空行、区块后的杂散文本都不算值。
+
+    注意 `- ` 开头的行（列首列表项）也是值 —— variables / tags / triggers 的列表项
+    在库里多为列首 `- `。漏掉它会让 trailing 把整个原块当成「区块后的文本」，
+    保存一次就重复追加一遍（已修：历史 bug）。
+    """
     last = start
     for i in range(start + 1, end):
         line = lines[i]
@@ -135,7 +145,7 @@ def _last_value_line(lines: list, start: int, end: int) -> int:
             continue
         if not line.strip():
             continue
-        if line.startswith((' ', '\t')):
+        if line.startswith((' ', '\t', '- ')):
             last = i
         else:
             break
@@ -167,7 +177,9 @@ def replace_field(text: str, key: str, value) -> str:
         if old_items and all(not re.match(r'^  - "', line) for line in old_items):
             list_style = 'plain'
 
-    new_lines = lines[:start] + render_field(key, value, list_style) + trailing + lines[end:]
+    new_lines = lines[:start] + render_field(key, value, list_style,
+                                             orig_lines=lines[start + 1:last + 1] if key == 'variables' else None) \
+        + trailing + lines[end:]
     return '\n'.join(new_lines)
 
 
