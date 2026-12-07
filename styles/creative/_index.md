@@ -29,6 +29,7 @@
 | dunhuang_celestial_musicians | #敦煌 #飞天 #壁画 | 品牌KV、文化海报、展演主视觉、国风文创、古典艺术再创作 | 3:4 |
 | east_asian_vintage_magazine | #韩纸 #复古 #杂志 |  | 3:4（默认） |
 | eastern_art_exhibition_poster_wild_calligraphy | #东方艺术 #野字书法 #展览海报 | 品牌KV、文化展览海报、概念海报、艺术书封 | 9:16 |
+| embossed_paper_cicada_silhouette | #压纹工艺 #宣纸质感 #极繁主义 | 品牌艺术主视觉、展览与画册封面、高端包装与文创、东方美学海报 | 9:16 |
 | exploded_food_infographic | #美食摄影 #信息图 #超写实 | 美食教程、食谱展示、产品广告、社交媒体分享 | 3:4 |
 | fantasy_travel_illustration | #幻想 #水彩插画 #旅行 | 幻想旅行海报、奇幻人像、品牌KV、文学/游戏角色设定、ArtStation风插画集 | 3:4 / 9:16 |
 | flat_sticker_fruit_illustration | #扁平贴纸风 #几何多边形 #白色粗描边 | 品牌标识与图标、文创贴纸、儿童绘本配图、App 图标、社媒头像与装饰插画 | 1:1 |

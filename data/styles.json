@@ -1,8 +1,8 @@
 {
   "meta": {
-    "version": "v0.7.0-before-opt-316-g4cf2ebc-dirty",
-    "generated": "2026-12-07T09:02:36Z",
-    "total": 390,
+    "version": "v0.7.0-before-opt-317-g88622c6-dirty",
+    "generated": "2026-12-07T12:08:39Z",
+    "total": 391,
     "categories": [
       "brand_kv",
       "creative",
@@ -16497,6 +16497,55 @@
       "preview_webp": "https://malongan.github.io/style-source/images/styles_previews/enamel_city_badge_relief_9a038b2b.webp",
       "preview_webp_thumb": "https://malongan.github.io/style-source/images/styles_previews/enamel_city_badge_relief_9a038b2b.thumb.webp",
       "number": "ST000370",
+      "created_at": ""
+    },
+    {
+      "id": "embossed_paper_cicada_silhouette",
+      "code": "ST0392",
+      "name": "压纹宣纸秋蝉轮廓海报",
+      "category": "creative",
+      "tags": [
+        "压纹工艺",
+        "宣纸质感",
+        "极繁主义",
+        "轮廓聚合",
+        "大面积留白",
+        "无文字海报"
+      ],
+      "triggers": [
+        "压纹宣纸海报",
+        "轮廓聚合插画",
+        "极繁蝉影海报",
+        "大留白压印海报"
+      ],
+      "scene": "品牌艺术主视觉、展览与画册封面、高端包装与文创、东方美学海报",
+      "ratio": "9:16",
+      "summary": "淡暗红颗粒宣纸上由极繁纹样聚合出主体轮廓的压纹艺术海报——叠影浮凸渗透、四边大面积留白、画面无文字，把极繁工艺收进一个极简剪影。",
+      "features": [
+        "**纹样聚合成主体轮廓** — 由极繁主义元素堆叠组成主体的轮廓，轮廓之外是大面积留白，图案设计感强",
+        "**压纹工艺与叠影浮凸** — 融合压纹工艺与奢侈美学，叠影浮凸渗透感强",
+        "**淡暗红颗粒宣纸** — 淡暗红色细腻颗粒质感宣纸作底，高清晰度",
+        "**居中构图四边留白** — 居中构图、上下左右留白、完美构图",
+        "**极繁与简约并存** — 源文本同时写「极繁主义」与「简约设计」——繁复纹样收进一个剪影，版面本身极简（原文如此，不做调和）"
+      ],
+      "prompt": "居中构图，上下左右留白，组成{主体对象}的轮廓，极繁主义，这是一幅融合压纹工艺与奢侈美学的主题艺术设计。淡暗红色细腻颗粒质感宣纸，大面积留白，高清晰度，简约设计，叠影浮凸渗透感强，完美构图，图案设计感强，无文字。\n",
+      "variables": {
+        "主体对象": "{主体对象}"
+      },
+      "variable_descs": {
+        "主体对象": "由纹样聚合成轮廓的主体，名物一句话，如：一只秋蝉 / 一尾锦鲤 / 一头鹿 / 一枝梅"
+      },
+      "variable_values": {
+        "主体对象": "一只秋蝉"
+      },
+      "source_url": "https://jimeng.jianying.com/ai-tool/work-detail/7680692073158430014",
+      "source_author": "蜜蜂",
+      "preview_urls": [
+        "https://malongan.github.io/style-source/images/styles_previews/embossed_paper_cicada_silhouette_aff9fde5.webp"
+      ],
+      "preview_webp": "https://malongan.github.io/style-source/images/styles_previews/embossed_paper_cicada_silhouette_aff9fde5.webp",
+      "preview_webp_thumb": "https://malongan.github.io/style-source/images/styles_previews/embossed_paper_cicada_silhouette_aff9fde5.thumb.webp",
+      "number": "ST000392",
       "created_at": ""
     },
     {
