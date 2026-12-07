@@ -1,4 +1,4 @@
-共 387 个风格
+共 388 个风格
 
 ST0319 | 日系ゆるかわ治愈海报 | https://malongan.github.io/style-source/images/styles_previews/yurukawa_healing_poster_d9f5d068.webp
 ST0001 | Y3K 酷酷女孩 | https://malongan.github.io/style-source/images/styles_previews/y3k_cool_girl_portrait_d64d0282.webp
@@ -359,6 +359,7 @@ ST0284 | 泡泡卡片风 | https://malongan.github.io/style-source/images/styles
 ST0334 | 中国风青铜巫女3D玩偶 | https://malongan.github.io/style-source/images/styles_previews/bronze_witch_3d_doll_c4abbc96.webp
 ST0285 | 品牌微缩建筑海报风格 | https://malongan.github.io/style-source/images/styles_previews/brand_miniature_architecture_474fb732.webp
 ST0313 | 品牌标志巨石雕塑 | https://malongan.github.io/style-source/images/styles_previews/brand_logo_stone_monolith_352649d3.webp
+ST0389 | 产品瓶屋吉祥物品牌KV插画 | https://malongan.github.io/style-source/images/styles_previews/bottle_house_mascot_brand_kv_e2516c5c.webp
 ST0337 | 黑底白字粗圆错位标题 | https://malongan.github.io/style-source/images/styles_previews/bold_rounded_offset_headline_76a90fd6.webp
 ST0365 | 粗描边扁平矢量活动海报 | https://malongan.github.io/style-source/images/styles_previews/bold_outline_flat_vector_poster_f37562d2.webp
 ST0286 | 强信息层级观点海报 | https://malongan.github.io/style-source/images/styles_previews/bold_opinion_quote_poster_78b99125.webp
