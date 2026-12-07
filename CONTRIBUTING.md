@@ -117,6 +117,9 @@ variables:                     # ★ 标准形态：[{kv_var, style_var}]，两�
     desc: "如：a musician / a poet"
     value: "a musician"        # 可选：这条作品实际用的内容（见 docs/PROMPT_VARIABLES_SPEC.md 第 12 章）
 
+prompt_source: |               # 新采集必填：源提示词逐字原文（不含 {槽位}），CI 的保真闸门用它比对
+  源提示词原文……
+
 source_url: "{来源链接}"        # 无链接时必须填 source_author
 source_author: "{作者名}"
 

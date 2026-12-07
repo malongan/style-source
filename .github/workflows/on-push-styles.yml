@@ -36,6 +36,13 @@ jobs:
         # 2026-11-03 接入；接入前已在全库 312 个风格上跑过，全绿，不会打红存量。
         run: python3 scripts/lint_hygiene.py --strict
 
+      - name: prompt 保真检查（改写过就红）
+        # prompt 只能是「源原文 + 槽位替换」：把 prompt 里的 {槽位} 按 value 回填，
+        # 必须能精确匹配 prompt_source。2026-12 ST0390 把原文 208 字重写成 700 字（3.4 倍）、
+        # 46 处原文没有的语义 —— 人工自检挡不住，只能机器比原文。见 SPEC §11.5。
+        # 未写 prompt_source 的存量风格只统计、不失败（不回填）。
+        run: python3 scripts/check_prompt_fidelity.py --strict
+
       - name: teaser 检测回归（防静默漏抓）
         # fetch_twitter.py 的 teaser 判据决定「抓到的是引子还是完整 prompt」。
         # 判错 = 用户以为抓全了，实际只拿到 238 字符的引子 → 静默失败（D46 同款陷阱）。

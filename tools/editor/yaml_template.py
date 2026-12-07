@@ -14,7 +14,7 @@ STYLE_ID_RE = re.compile(r'^[a-z][a-z0-9_]{2,79}$')
 
 FIELD_ORDER = [
     'id', 'name', 'category', 'tags', 'triggers', 'features',
-    'scene', 'ratio', 'summary', 'prompt', 'variables',
+    'scene', 'ratio', 'summary', 'prompt', 'prompt_source', 'variables',
     'source_url', 'source_author',
 ]
 
