@@ -42,7 +42,7 @@ variables:
   desc: 人物穿的服装
 - kv_var: 主色
   style_var: '{主色}'
-  desc: 主色名或色值，如：奶油白 / #F5E6D3
+  desc: "主色名或色值，如：奶油白 / #F5E6D3"
 - kv_var: 辅色
   style_var: '{辅色}'
   desc: 辅助色，如：薄荷绿

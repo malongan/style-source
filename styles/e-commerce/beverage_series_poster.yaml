@@ -66,7 +66,7 @@ variables:
   desc: 这个口味的名字
 - kv_var: 主色
   style_var: '{主色}'
-  desc: 主色名或色值，如：奶油白 / #F5E6D3
+  desc: "主色名或色值，如：奶油白 / #F5E6D3"
 - kv_var: 液体颜色
   style_var: '{液体色}'
   desc: 如：酒红 / 琥珀金 / 淡绿
