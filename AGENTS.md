@@ -20,6 +20,7 @@
 |---|---|
 | 加 / 改一个风格，走完 PR | `CONTRIBUTING.md`（人）· `AGENT_SETUP.md`（Agent，含字段规范、分类判断、报错速查） |
 | 写 `variables`（`{槽位}` 语义） | `docs/PROMPT_VARIABLES_SPEC.md` |
+| `prompt` 能不能改写 / `value` 怎么取 / 显示层该给模板还是成品 | `docs/PROMPT_VARIABLES_SPEC.md` §11.5（保真）与 §12（value、消费链路） |
 | 用 / 改 / 排障本地编辑器 | **`docs/EDITOR.md`**（本仓唯一编辑器手册） |
 | 改画廊前端 / 性能 | `docs/GALLERY_FEATURES.md`、`docs/PERF_PLAN.md` |
 | 发布链路、版本记录 | `CONTRIBUTING.md` 的 PR 流程、`CHANGELOG.md` |
@@ -89,6 +90,16 @@
 - **工具放 `tools/`，不要放 `scripts/`**：`.github/workflows/on-merge-main.yml` 监听 `scripts/**`，放错会让每次改工具都触发全库校验 + Pages 部署。
 - **配图文件名后缀整段锚定** `{id}_{8位}.webp`，禁止前缀模糊匹配（历史上有串号事故）。
 - **一个链接只收一张图、一个风格**（见第 7 节）。
+- **`prompt` 保真，禁止重写**：新采风格必须**源提示词原文逐字**，只把「主要文案」替换成 `{槽位}`。
+  不得分节、不得改写成完整句子、不得补写原文没有的细节或负向约束、不得按成图改写。
+  自检 `len(prompt)/len(源原文)` 应在 0.95–1.10。权威规则见 `docs/PROMPT_VARIABLES_SPEC.md` §11.5。
+  （2026-12 ST0390 事故：原文 208 字被重写成 700 字、3.4 倍、46 处原文没有的语义。）
+- **显示 = 内容**：凡给人看 / 给人复制 / 给下游的文本，一律是**填好 `variable_values` 的成品**；
+  抽象占位符名只允许出现在「名称 / 标签」这一层。画廊「复制提示词」复制成品，模板另设「{} 模板」入口。
+  改这条之前先读 `docs/PROMPT_VARIABLES_SPEC.md` §12.5。
+- **探测线上前先想缓存**：GitHub Pages / Cloudflare 会**负缓存 404**。上传后要验证就带缓存穿透参数
+  （`?t=时间戳`），否则会误判「文件没传上去」。同理，拉 `styles.json`（1.6MB）要带 `--retry 3 --retry-all-errors`，
+  被静默截断时 `json.load` 会抛 `JSONDecodeError` —— 那是网络问题，不是没上线。
 
 ---
 
@@ -99,6 +110,12 @@
 - macOS 自带 bash 3.2：空数组 `"${arr[@]}"` 在 `set -u` 下 unbound；`$var` 紧跟中文全角括号会被吃进变量名，写 `${var}`。
 - Apple Silicon 上判硬件用 `sysctl -n hw.optional.arm64`；进程被 Rosetta 翻译时 `uname -m` 会撒谎报 x86_64。
 - `ops.run()` 会对输出整体 `strip`，解析 `git status --porcelain` 不能用 `line[3:]`。
+- **裸写标量含 ` #` 会被 YAML 当注释截断**：`desc: 如：深海军蓝 #1A2332 / 酒红` 解析后只剩「如：深海军蓝」。
+  2026-12 清了 6 处历史遗留。写含色值（`#F5E6D3`）或 `#` 的值**必须加引号**；`variables_render` 的 `_plain_safe`
+  已覆盖这条，但它只保护**经它渲染**的内容。
+- **`_last_value_line` 必须认列首 `- `**（2026-12 已修）。它原来只认「行首是空格」的续行，而库里 1666 条变量的
+  `- kv_var:` 就在列首 ⇒ 编辑器保存 `variables` 时把整个原块当「区块后的文本」又追加一遍（67 行 → 76 行）。
+  改这块之后请跑 `python3 tools/check_variables_render.py` 回归。
 
 ---
 
