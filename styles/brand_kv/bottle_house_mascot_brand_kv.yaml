@@ -65,27 +65,35 @@ variables:
 - kv_var: 产品包装
   style_var: '{产品包装}'
   desc: 被放大成建筑的主体容器，如：酸奶瓶 / 饮料罐 / 咖啡杯 / 果汁盒
+  value: 草莓果粒酸奶瓶
 - kv_var: 品牌名
   style_var: '{品牌名}'
   desc: 用于左上字标、瓶身字标与木路牌三处，如：蒙牛 / 光明 / 虚构品牌名
+  value: 蒙牛
 - kv_var: 商品名
   style_var: '{商品名}'
   desc: 瓶身正面一行超大美术字标题，如：草莓果粒酸奶
+  value: 草莓果粒酸奶
 - kv_var: 吉祥物
   style_var: '{吉祥物}'
   desc: 在建筑内外多处出现的角色，如：黑白花小牛 / 圆脸小熊
+  value: 黑白花小牛
 - kv_var: 陈列商品
   style_var: '{陈列商品}'
   desc: 橱窗货架上的货品，2-3 种用 / 分隔，如：酸奶块 / 果粒罐 / 面包
+  value: 绿色酸奶块 / 玻璃罐
 - kv_var: 环绕植物
   style_var: '{环绕植物}'
   desc: 建筑后方长出的巨大植物，如：巨大绿叶 / 草莓 / 小黄花
+  value: 巨大绿叶 / 草莓 / 小黄花
 - kv_var: 手持物
   style_var: '{手持物}'
   desc: 屋顶吉祥物抱着的物件，如：黄桃 / 草莓 / 一杯饮品
+  value: 黄桃
 - kv_var: 背景主色
   style_var: '{背景主色}'
   desc: 背景渐变的低饱和主色，如：淡草莓粉 / 薄荷绿 / 奶油橘
+  value: 淡淡的草莓色和白色
 
 source_url: "https://jimeng.jianying.com/ai-tool/work-detail/7701182307083767065"
 source_author: "优雅的痞子"

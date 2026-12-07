@@ -80,6 +80,8 @@
 
 ## 5. 硬约束（做了就是事故）
 
+- **`variables:` 块只允许一个渲染实现**（`tools/variables_render.py`）。任何代码只要输出 `variables:` 字符串就必须走它，
+  否则加字段时会静默丢数据（历史上曾有 3 份实现）。改完跑 `python3 tools/check_variables_render.py`，全库必须零 diff。
 - **不手改生成物**（`data/*.json`、`gallery.*`、`_index.md`），只能由脚本重算。
 - **不直推 `main`**：走分支 → PR → squash 合并。发布前扫描由 `.git/hooks/pre-push` 触发。
 - **编辑器不许加 git 写操作**：不 `add`、不 `commit`、不 `push`、不部署。发布检查面板只产出可复制的命令文本。

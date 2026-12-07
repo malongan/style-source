@@ -112,6 +112,7 @@ variables:                       # 标准形态，[{kv_var, style_var}]，两键
   - kv_var: 画面-主体
     style_var: "{主体描述}"
     desc: "示例值"
+    value: "这条作品实际用的内容"   # 可选，见 4.4
 
 source_url: "{原始链接}"          # 无链接时必须填 source_author，两者不能同时为空
 source_author: "@{作者名}"
@@ -138,6 +139,7 @@ source_author: "@{作者名}"
 | `variables[].kv_var` | 干净中文标签，不带 markdown / 空白 / 标点 | `主体描述` | `` `SUBJECT` ``、`{品牌名}`、`主题 / 活动名称` |
 | `variables[].style_var` | **只能写 `"{占位符}"`，与 prompt 逐字一致** | `"{主体描述}"` | `main person`、`花体字内容，如"旷野的风"` |
 | `variables[].desc` | 一句示例或取值范围，**有变量就该给** | `如：一只橘猫` | 留空 |
+| `variables[].value` | **这条作品在该槽位上实际使用的内容**（可选，可长可短、可多行）。提示词节点默认用它 | `蒙牛`、`暖红橙调配色，珊瑚红、蜜桃粉为主` | 把标签抄一遍、含 `{}`、写成「如：…」 |
 
 七条硬规则（实现在 `validate_style.py` 的 `check_variables_semantics()`，全部 error，
 CI 用 `validate_all.py --strict --require-desc` 全库校验）：
@@ -152,6 +154,8 @@ CI 用 `validate_all.py --strict --require-desc` 全库校验）：
 7. **R7** 每条变量都要有 `desc`：不得与标签重复、不得写「无 / 暂无 / 待定」。
    没有 `desc`，面板上只剩一个空输入框，用户不知道该填什么。2026-11-02 存量补到
    1417/1417（100%）后已**全库恒开**，删一条就红 —— 详见 `docs/PROMPT_VARIABLES_SPEC.md` §9。
+8. **R8**（2026-12 新增，只 warning）`value` 不得含花括号、不得等于占位符名、不得写成说明句式；
+   `value` 与 `kv_var` 相同只提示确认（手动建变量时「名称 = 内容」合法）。详见 `docs/PROMPT_VARIABLES_SPEC.md` 第 12 章。
 
 单风格槽位 **常见 3–9 个，硬上限 12 个**（优先级：主体 > 主体属性 > 场景 > 文案）。
 

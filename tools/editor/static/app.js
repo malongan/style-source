@@ -311,7 +311,7 @@ function promptPane(prompt, vars) {
     表里每条变量也必须逐字出现在 prompt 里（R1）。变量 ≤12 条，每条 desc 必填（R7）。</div>
     <div class="field"><label>提示词 *</label><textarea data-field="prompt" id="promptText" rows="14" style="font:12px/1.7 var(--mono)">${esc(prompt)}</textarea></div>
     <div id="slotState" class="slot-state"></div>
-    <div class="section-title">变量（kv_var / style_var / desc）</div>
+    <div class="section-title">变量（kv_var / style_var / desc / value）</div>
     <div id="varWrap">${varTable(vars)}</div>
     <div style="margin-top:10px;display:flex;gap:8px">
       <button class="btn ghost" id="addVar">+ 添加变量</button>
@@ -324,14 +324,18 @@ function varTable(vars) {
     const kv = typeof v === 'string' ? v : (v.kv_var || '');
     const sv = typeof v === 'string' ? ('{' + v + '}') : (v.style_var || '');
     const de = typeof v === 'string' ? '' : (v.desc || '');
+    const va = typeof v === 'string' ? '' : (v.value || '');
     return `<tr data-var="${i}">
       <td><input data-role="kv_var" value="${esc(kv)}" placeholder="中文短名"></td>
       <td><input data-role="style_var" data-old="${esc(sv)}" value="${esc(sv)}" placeholder="{槽位}"></td>
       <td><input data-role="desc" value="${esc(de)}" placeholder="填写说明 + 示例"></td>
+      <td><textarea data-role="value" rows="2" placeholder="这条作品的实际内容（可留空）">${esc(va)}</textarea></td>
       <td><button class="btn mini" data-del-var="${i}">删除</button></td></tr>`;
   }).join('');
-  return `<table><thead><tr><th style="width:20%">面板标签 kv_var</th><th style="width:22%">占位符 style_var</th>
-    <th>填写说明 desc</th><th style="width:60px"></th></tr></thead><tbody id="varBody">${rows}</tbody></table>`;
+  return `<table><thead><tr><th style="width:16%">面板标签 kv_var</th><th style="width:16%">占位符 style_var</th>
+    <th style="width:26%">填写说明 desc</th><th>实际内容 value</th><th style="width:60px"></th></tr></thead>
+    <tbody id="varBody">${rows}</tbody></table>
+    <div class="hint">value 是「这条作品在该槽位上实际使用的内容」，可长可短、可留空。提示词节点默认用它，用户填了则覆盖。</div>`;
 }
 
 /* 所有查询都限定在传入的 pane 内：编辑区和新建弹窗会同时存在同名的
@@ -348,7 +352,7 @@ function bindPaneEvents(featPane, promptPaneEl) {
 
   const varWrap = $('#varWrap', promptPaneEl);
   $('#addVar', promptPaneEl)?.addEventListener('click', () => {
-    const cur = collectVars(promptPaneEl); cur.push({ kv_var: '', style_var: '', desc: '' });
+    const cur = collectVars(promptPaneEl); cur.push({ kv_var: '', style_var: '', desc: '', value: '' });
     varWrap.innerHTML = varTable(cur); bindVarEvents(promptPaneEl); updateSlotState(promptPaneEl);
   });
   $('#insertSlot', promptPaneEl)?.addEventListener('click', () => {
@@ -401,11 +405,17 @@ function collectFeatures(scope = document) {
 }
 
 function collectVars(scope = document) {
-  return $$('#varBody tr', scope).map(tr => ({
-    kv_var: $('[data-role="kv_var"]', tr).value.trim(),
-    style_var: $('[data-role="style_var"]', tr).value.trim(),
-    desc: $('[data-role="desc"]', tr).value.trim(),
-  }));
+  return $$('#varBody tr', scope).map(tr => {
+    const item = {
+      kv_var: $('[data-role="kv_var"]', tr).value.trim(),
+      style_var: $('[data-role="style_var"]', tr).value.trim(),
+      desc: $('[data-role="desc"]', tr).value.trim(),
+    };
+    // value 可留空；空值不写键，否则全库每个变量都会多出一行 `value: ''`
+    const value = ($('[data-role="value"]', tr)?.value || '').trim();
+    if (value) item.value = value;
+    return item;
+  });
 }
 
 function updateSlotState(promptPaneEl = document) {

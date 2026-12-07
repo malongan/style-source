@@ -115,6 +115,7 @@ variables:                     # ★ 标准形态：[{kv_var, style_var}]，两�
   - kv_var: 画面-主体
     style_var: "{人物对象}"
     desc: "如：a musician / a poet"
+    value: "a musician"        # 可选：这条作品实际用的内容（见 docs/PROMPT_VARIABLES_SPEC.md 第 12 章）
 
 source_url: "{来源链接}"        # 无链接时必须填 source_author
 source_author: "{作者名}"

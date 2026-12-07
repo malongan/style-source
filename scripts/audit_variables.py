@@ -67,6 +67,9 @@ def audit(styles):
         'var_total': 0,
         'var_with_desc': 0,
         'styles_no_desc': 0,
+        # value 覆盖率：只统计不拦截（存量不回填，见 docs/VARIABLE_VALUE_PLAN.md）
+        'var_with_value': 0,
+        'styles_with_value': 0,
     }
 
     for s in styles:
@@ -76,6 +79,7 @@ def audit(styles):
         names = prompt_placeholders(s.get('prompt', ''))
         variables = s.get('variables') or {}
         descs = s.get('variable_descs') or {}
+        values = s.get('variable_values') or {}
         if not isinstance(variables, dict):
             errors.append((tag, 'variables 不是 mapping（生成数据应统一成 {标签: 占位符}）'))
             continue
@@ -90,6 +94,7 @@ def audit(styles):
 
         matched = set()
         has_desc = False
+        has_value = False
         for label, value in variables.items():
             raw = str(value or '').strip()
             key = str(label or '').strip()
@@ -97,6 +102,9 @@ def audit(styles):
             if str(descs.get(key) or '').strip():
                 stat['var_with_desc'] += 1
                 has_desc = True
+            if str(values.get(key) or '').strip():
+                stat['var_with_value'] += 1
+                has_value = True
             if '`' in key or '*' in key:
                 stat['kv_backtick'] += 1
                 warnings.append((tag, f'变量标签带 markdown 残留：{key!r} → 去掉反引号/星号'))
@@ -119,6 +127,8 @@ def audit(styles):
             stat['styles_vars_all_dead'] += 1
         if variables and not has_desc:
             stat['styles_no_desc'] += 1
+        if variables and has_value:
+            stat['styles_with_value'] += 1
         missing = [n for n in names if n not in matched]
         if names and not matched:
             warnings.append((tag, '提示词有 %d 个占位符但一条变量都没声明：%s'
@@ -157,6 +167,9 @@ def main():
     pct = (100.0 * stat['var_with_desc'] / stat['var_total']) if stat['var_total'] else 0.0
     print(f"  · 变量带 desc：{stat['var_with_desc']}/{stat['var_total']} 条（{pct:.0f}%）"
           f" / 整条风格一条 desc 都没有：{stat['styles_no_desc']} 个")
+    vpct = (100.0 * stat['var_with_value'] / stat['var_total']) if stat['var_total'] else 0.0
+    print(f"  · 变量带 value（实际内容）：{stat['var_with_value']}/{stat['var_total']} 条（{vpct:.0f}%）"
+          f" / 有 value 的风格：{stat['styles_with_value']} 个（存量不回填，只增不减）")
 
     def dump(title, items):
         if not items:
