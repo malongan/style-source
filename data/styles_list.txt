@@ -1,4 +1,4 @@
-共 389 个风格
+共 390 个风格
 
 ST0319 | 日系ゆるかわ治愈海报 | https://malongan.github.io/style-source/images/styles_previews/yurukawa_healing_poster_d9f5d068.webp
 ST0001 | Y3K 酷酷女孩 | https://malongan.github.io/style-source/images/styles_previews/y3k_cool_girl_portrait_d64d0282.webp
@@ -242,6 +242,7 @@ ST0377 | 水墨手绘浆果图标 | https://malongan.github.io/style-source/imag
 ST0341 | 浓墨书法红印品牌字标 | https://malongan.github.io/style-source/images/styles_previews/ink_brush_seal_logotype_5bece6b6.webp
 ST0195 | 膨胀花朵 3D | https://malongan.github.io/style-source/images/styles_previews/inflatable_3d_flowers_d186e0b6.webp
 ST0196 | 印尼美食信息图 | https://malongan.github.io/style-source/images/styles_previews/indonesian_food_infographic_b721834b.webp
+ST0391 | 靛蓝雕版花鸟图鉴海报 | https://malongan.github.io/style-source/images/styles_previews/indigo_engraved_bird_gazette_7d4f6b85.webp
 ST0332 | 日系独立漫画海报 | https://malongan.github.io/style-source/images/styles_previews/indie_manga_poster_aa97a306.webp
 ST0330 | 厚涂微缩半幅对比海报 | https://malongan.github.io/style-source/images/styles_previews/impasto_landscape_halves_poster_27c839b5.webp
 ST0197 | HUMAN FRAGMENTS 文字窗口编辑海报 | https://malongan.github.io/style-source/images/styles_previews/human_fragments_editorial_poster_6b3d274f.webp
