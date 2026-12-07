@@ -40,6 +40,24 @@
       return (url.protocol === 'https:' || url.protocol === 'http:') ? url.href : '';
     } catch (e) { return ''; }
   }
+  // v1.8.0：把 variable_values 填进 prompt，得到「可直接用」的成品。
+  // 老数据没有 variable_values ⇒ 返回模板本身（行为与之前一致）。
+  function filledPrompt(style) {
+    var text = String((style && style.prompt) || '');
+    var vars = (style && style.variables) || {};
+    var values = (style && style.variable_values) || {};
+    var map = {};
+    Object.keys(vars).forEach(function (label) {
+      var raw = String(vars[label] == null ? '' : vars[label]).trim().replace(/^\{+|\}+$/g, '');
+      var v = String(values[label] == null ? '' : values[label]).trim();
+      if (raw && v) map[raw] = v;
+    });
+    return text.replace(/\{([^{}\n]{1,40})\}/g, function (all, k) {
+      var v = map[String(k || '').trim()];
+      return v ? v : all;
+    });
+  }
+
   function getStyleByReference(reference) {
     var normalized = String(reference || '').replace(/^#/, '').toLowerCase();
     return (window.__allStyles || []).find(function(style) {
@@ -796,13 +814,15 @@
     });
 
     // 复制提示词按钮 — 仅保留在详情页，卡片浏览区不增加操作负担。
+    // v1.8.0：主按钮复制「填好实际内容的成品」；带原值的风格额外给一个「复制模板」入口。
     document.addEventListener('click', function(e) {
-      var btn = e.target.closest('.lightbox-copy-btn');
+      var tplBtn = e.target.closest('.lightbox-tpl-btn');
+      var btn = tplBtn || e.target.closest('.lightbox-copy-btn');
       if (!btn) return;
       e.stopPropagation();
       var style = getStyleByReference(btn.dataset.id);
       if (!style) return;
-      var promptText = style.prompt || '';
+      var promptText = tplBtn ? (style.prompt || '') : filledPrompt(style);
       if (!promptText) {
         var parts = [style.name || ''];
         if (style.triggers) parts.push('Triggers: ' + (Array.isArray(style.triggers) ? style.triggers.join(', ') : style.triggers));
@@ -1109,6 +1129,14 @@
     // 复制提示词按钮（仅详情页）
     const copyBtn = card.querySelector('.lightbox-copy-btn');
     if (copyBtn) copyBtn.dataset.id = data.id || '';
+    // 模板入口：只有带 variable_values 的风格才有「成品 vs 模板」的区别
+    const tplBtn = card.querySelector('.lightbox-tpl-btn');
+    if (tplBtn) {
+      const ref = getStyleByReference(data.id);
+      const hasValues = Boolean(ref && ref.variable_values && Object.keys(ref.variable_values).length);
+      tplBtn.dataset.id = data.id || '';
+      tplBtn.style.display = hasValues ? '' : 'none';
+    }
     
     // 图片
     const img = card.querySelector('.lightbox-image');

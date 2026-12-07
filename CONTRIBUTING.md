@@ -125,7 +125,9 @@ source_author: "{作者名}"
 
 **要点**
 
-- `prompt` 必填且 ≥80 字符——详情页「📋 复制提示词」直接复制该字段，`validate_style.py` 会拒绝空/占位内容。
+- `prompt` 必填且 ≥80 字符，`validate_style.py` 会拒绝空/占位内容。
+- 详情页「📋 复制提示词」复制的是**填好 `variable_values` 的成品**；带原值的风格另有「{} 模板」按钮复制带 `{占位符}` 的模板。
+  没有 `variable_values` 的老风格，两个入口都只给模板。
 - **`variables` 必须遵守 [`docs/PROMPT_VARIABLES_SPEC.md`](docs/PROMPT_VARIABLES_SPEC.md)**：`style_var` 只能写占位符本体 `"{占位符}"`，且该占位符必须原样出现在 `prompt` 里；描述写 `desc`。写错的典型表现是「有输入框但填了没反应」或「一个输入框都没有」。
 - `variables` 用标准形态；旧形态 `['中文标题', ...]` 仍可解析，但无法表达英文替换值，校验会提示迁移。
 - 提交前跑 `python3 scripts/audit_variables.py --strict`（有变量类告警即 exit 1）。
