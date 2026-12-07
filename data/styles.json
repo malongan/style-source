@@ -1,8 +1,8 @@
 {
   "meta": {
-    "version": "v0.7.0-before-opt-312-g20b0fbf-dirty",
-    "generated": "2026-12-07T07:15:23Z",
-    "total": 389,
+    "version": "v0.7.0-before-opt-316-g4cf2ebc-dirty",
+    "generated": "2026-12-07T09:02:36Z",
+    "total": 390,
     "categories": [
       "brand_kv",
       "creative",
@@ -13663,6 +13663,64 @@
       "preview_webp_thumb": "https://malongan.github.io/style-source/images/styles_previews/indonesian_food_infographic_b721834b.thumb.webp",
       "number": "ST000196",
       "created_at": "2026-07-01T22:06:21+08:00"
+    },
+    {
+      "id": "indigo_engraved_bird_gazette",
+      "code": "ST0391",
+      "name": "靛蓝雕版花鸟图鉴海报",
+      "category": "creative",
+      "tags": [
+        "线描",
+        "靛蓝单色",
+        "花鸟图鉴",
+        "铜版雕刻",
+        "高定印刷",
+        "东方博物"
+      ],
+      "triggers": [
+        "线描花鸟图鉴",
+        "靛蓝雕版海报",
+        "高定印刷线描",
+        "东方博物插画"
+      ],
+      "scene": "艺术展览海报、品牌高定视觉、出版物与图鉴插画、高端文创包装",
+      "ratio": "9:16",
+      "summary": "靛蓝单色纯线描的花鸟图鉴海报——铜版雕刻式排线与点刻塑造体积，主体右上、枝条斜伸左下，大面积留白配铜版衬线大标题与鎏金点睛，东方博物图鉴秩序与高级定制印刷质感。",
+      "features": [
+        "**靛蓝单色纯线描** — 以主干粗弧线勾结构，花瓣用极细发丝线分层，交叉排线与点刻塑造浮雕体积",
+        "**浓淡渐变的墨色** — 自深黛蓝至浅银灰蓝，以线条疏密模拟明暗、营造前实后虚纵深",
+        "**主体右上斜构图** — 绶带鸟停栖海棠花枝占右上部约三分之一，枝条斜伸左下，大面积纯净留白",
+        "**铜版雕刻衬线大标题** — 左下两行堆叠超大主标题，宽字距、最深靛蓝墨色，上下以极细铅线框定，与鸟区形成对角平衡",
+        "**唯一暖色鎏金点睛** — 花蕊与鸟瞳的极细鎏金光点是全画唯一高饱和暖色；纸底哑光白带纤维与油墨颗粒"
+      ],
+      "prompt": "竖版9:16高定印刷海报，靛蓝单色纯线描花鸟图鉴。右上部约三分之一处为第一视觉重心：{主体对象}；花枝缀满重瓣花、花苞、卷须幼芽，间以玉兰、山茶与数枚飘落单瓣。线描以主干粗弧线勾结构，花瓣用极细发丝线分层，交叉排线与点刻塑造浮雕体积；墨色自深黛蓝至浅银灰蓝浓淡渐变，以线条疏密模拟明暗、营造前实后虚纵深。构图取中景偏平视微仰角，主体右上、枝条斜伸左下，大面积纯净留白。左下白纸区置两行堆叠大写高对比铜版雕刻衬线超大主标题 {主标题}，为版面第一文字权重，宽字距、最深靛蓝墨色，上下以极细铅线框定，与鸟区形成对角平衡；鸟身下方偏右置浅靛蓝墨色斜体衬线小字 {英文小字}，由极细引线与圆点指向绶带鸟；右下角以全大写超细无衬线极小字标注 {版权标注}。唯一高饱和暖色为花蕊与鸟瞳的极细鎏金光点；纸底纯净白带淡淡纤维与油墨颗粒肌理，整体呈哑光白、东方博物图鉴秩序与高级定制印刷质感。\n",
+      "variables": {
+        "主体对象": "{主体对象}",
+        "主标题": "{主标题}",
+        "英文小字": "{英文小字}",
+        "版权标注": "{版权标注}"
+      },
+      "variable_descs": {
+        "主体对象": "画面主体与栖枝，一句话，如：一只仙鹤立于湖畔枯枝上 / 一对翠鸟停于荷茎",
+        "主标题": "左下两行堆叠的大写主标题，用 / 分行，2-12 个字母每行",
+        "英文小字": "鸟身下方的斜体英文小字（学名或注释），如：The Winter Crane",
+        "版权标注": "右下角极小版权行，含年份与署名，如：© 2027 STUDIO MO"
+      },
+      "variable_values": {
+        "主体对象": "一只翎羽华丽的绶带鸟停栖于自右上斜垂向左下的海棠花枝上",
+        "主标题": "SPRING / SONG",
+        "英文小字": "The Paradise Flycatcher",
+        "版权标注": "© 2026 QINGLAN"
+      },
+      "source_url": "https://jimeng.jianying.com/ai-tool/work-detail/7697022744386489624",
+      "source_author": "青岚",
+      "preview_urls": [
+        "https://malongan.github.io/style-source/images/styles_previews/indigo_engraved_bird_gazette_7d4f6b85.webp"
+      ],
+      "preview_webp": "https://malongan.github.io/style-source/images/styles_previews/indigo_engraved_bird_gazette_7d4f6b85.webp",
+      "preview_webp_thumb": "https://malongan.github.io/style-source/images/styles_previews/indigo_engraved_bird_gazette_7d4f6b85.thumb.webp",
+      "number": "ST000391",
+      "created_at": ""
     },
     {
       "id": "indie_manga_poster",
