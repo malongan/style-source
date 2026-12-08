@@ -36,3 +36,4 @@
 | streetwear_lab | #街潮 #3D #潮牌 |  | 16:9 |
 | sunlit_kinetic_block_type_poster | #VigoCookbook #运动 #生活方式 |  | 9:16 / 16:9 |
 | urban_collage_poster | #拼贴 #都市 #前卫 |  | 3:4（竖版） |
+| westcoast_popup_brushsign_kv | #快闪场景 #美式西海岸 #3D实景渲染 | 品牌快闪活动主视觉、潮流零售空间海报、联名发布物料、社媒活动封面 | 2:3 |

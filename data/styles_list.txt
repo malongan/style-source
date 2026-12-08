@@ -1,4 +1,4 @@
-共 391 个风格
+共 392 个风格
 
 ST0319 | 日系ゆるかわ治愈海报 | https://malongan.github.io/style-source/images/styles_previews/yurukawa_healing_poster_d9f5d068.webp
 ST0001 | Y3K 酷酷女孩 | https://malongan.github.io/style-source/images/styles_previews/y3k_cool_girl_portrait_d64d0282.webp
@@ -7,6 +7,7 @@ ST0003 | 新中式古诗词细线设色插画海报 | https://malongan.github.io
 ST0004 | 木刻几何海报 | https://malongan.github.io/style-source/images/styles_previews/woodcut_geometry_poster_0804b787.webp
 ST0005 | 旷野的风 | https://malongan.github.io/style-source/images/styles_previews/wilderness_wind_poster_4920aafd.webp
 ST0006 | 狂野草书书法海报 | https://malongan.github.io/style-source/images/styles_previews/wild_cursive_calligraphy_poster_761aca54.webp
+ST0393 | 西海岸快闪毛笔字场景KV | https://malongan.github.io/style-source/images/styles_previews/westcoast_popup_brushsign_kv_23e79acd.webp
 ST0007 | 婚礼喜字影像画报 | https://malongan.github.io/style-source/images/styles_previews/wedding_xi_character_poster_af2eec7d.webp
 ST0008 | 婚礼私密仪式感影像邀请函 | https://malongan.github.io/style-source/images/styles_previews/wedding_intimate_ceremony_invitation_c886b7e2.webp
 ST0009 | 婚礼谢幕致意画报 | https://malongan.github.io/style-source/images/styles_previews/wedding_curtain_call_poster_346e7f02.webp
